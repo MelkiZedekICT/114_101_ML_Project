@@ -99,7 +99,7 @@ export function stepSimTick(
   const reachedGoal =
     arena.goalZone !== undefined &&
     Math.hypot(kin.pose.x - arena.goalZone.x, kin.pose.y - arena.goalZone.y) <=
-    arena.goalZone.radius;
+      arena.goalZone.radius;
   const raw24 = senseUltrasonicRing(kin.pose, arena.walls, sensorModel, rng);
 
   let status: SimStatus = state.status;

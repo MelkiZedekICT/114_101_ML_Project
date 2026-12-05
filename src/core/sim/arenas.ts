@@ -139,28 +139,28 @@ export const DIFFICULTY_PATHS: ReadonlyArray<{
   arena: ArenaDef;
   difficultyNote: string;
 }> = [
-    {
-      id: 'easy',
-      label: 'Easy Maze',
-      arenaId: 'A1',
-      arena: ARENA_MAZE_EASY,
-      difficultyNote: '1 divider · Right turn + Left U-turn to Goal',
-    },
-    {
-      id: 'medium',
-      label: 'Medium Maze',
-      arenaId: 'A2',
-      arena: ARENA_MAZE_MEDIUM,
-      difficultyNote: '2 dividers + angled corner · 4+ turns to Goal',
-    },
-    {
-      id: 'hard',
-      label: 'Hard Maze',
-      arenaId: 'A3',
-      arena: ARENA_MAZE_HARD,
-      difficultyNote: '3 winding dividers · 6+ turns to Goal',
-    },
-  ];
+  {
+    id: 'easy',
+    label: 'Easy Maze',
+    arenaId: 'A1',
+    arena: ARENA_MAZE_EASY,
+    difficultyNote: '1 divider · Right turn + Left U-turn to Goal',
+  },
+  {
+    id: 'medium',
+    label: 'Medium Maze',
+    arenaId: 'A2',
+    arena: ARENA_MAZE_MEDIUM,
+    difficultyNote: '2 dividers + angled corner · 4+ turns to Goal',
+  },
+  {
+    id: 'hard',
+    label: 'Hard Maze',
+    arenaId: 'A3',
+    arena: ARENA_MAZE_HARD,
+    difficultyNote: '3 winding dividers · 6+ turns to Goal',
+  },
+];
 
 export const PRESET_ARENAS: Record<ArenaId, ArenaDef> = {
   A1: ARENA_MAZE_EASY,

@@ -375,9 +375,9 @@ export function AutonomousSimPanel({
                 {runner.lastFeatures.length || (activeModel ? activeModel.featureMode : '—')}):{' '}
                 {runner.lastFeatures.length > 0
                   ? runner.lastFeatures
-                    .slice(0, 6)
-                    .map((v) => v.toFixed(2))
-                    .join(', ') + (runner.lastFeatures.length > 6 ? ' ...' : '')
+                      .slice(0, 6)
+                      .map((v) => v.toFixed(2))
+                      .join(', ') + (runner.lastFeatures.length > 6 ? ' ...' : '')
                   : 'press Run or Step'}
               </span>
               <span>
