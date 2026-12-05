@@ -21,7 +21,6 @@ import {
   PHYSICS_DT,
   type DifficultyId,
 } from '@/core/sim';
-import { useAppStore } from '@/store/appStore';
 import { useColabStore } from '@/store/colabStore';
 import {
   Badge,
@@ -54,11 +53,15 @@ export function AutonomousSimPanel({
   const actionTables = useColabStore((s) => s.actionTables);
   const selectedTechniqueId = useColabStore((s) => s.selectedTechniqueId);
   const setSelectedTechniqueId = useColabStore((s) => s.setSelectedTechniqueId);
+  const hydrate = useColabStore((s) => s.hydrate);
   const updateActionTable = useColabStore((s) => s.updateActionTable);
   const resetActionTable = useColabStore((s) => s.resetActionTable);
   const recordSimRun = useColabStore((s) => s.recordSimRun);
   const simRuns = useColabStore((s) => s.simRuns);
-  const recordIntentRun = useAppStore((s) => s.recordIntentRun);
+
+  React.useEffect(() => {
+    void hydrate();
+  }, [hydrate]);
 
   const activeTechId: TechniqueId = fixedTechniqueId ?? selectedTechniqueId;
   const activeModel: ColabImportedModel | null = models[activeTechId] ?? null;
@@ -104,9 +107,8 @@ export function AutonomousSimPanel({
       if (!activeModel) return;
       const rec = buildColabRunRecord(snap, activeModel, difficulty, arena, seed);
       void recordSimRun(rec);
-      recordIntentRun(`Sim ${activeModel.name} (${difficulty})`);
     },
-    [activeModel, difficulty, arena, seed, recordSimRun, recordIntentRun],
+    [activeModel, difficulty, arena, seed, recordSimRun],
   );
 
   React.useEffect(() => {

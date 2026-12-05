@@ -73,16 +73,16 @@ export function TechniquesTabClient() {
           <div className="flex flex-col gap-0.5">
             <div className="flex items-center gap-2">
               <h1 className="text-[16px] font-medium tracking-[-0.01em] text-[var(--text)]">
-                1. Training Techniques &amp; Colab Import
+                1. Techniques &amp; Autonomous Mazes
               </h1>
               <Badge variant={importedCount > 0 ? 'ok' : 'muted'}>
-                {importedCount} / 12 IMPORTED
+                {importedCount} / 12 LOADED
               </Badge>
             </div>
             <p className="text-[12px] text-[var(--text-dim)]">
-              Train all 9 techniques + the Research Paper model in Google Colab, paste your Colab
-              notebook link, upload the exported JSON files, and run the self-driving robot on Easy,
-              Medium, and Hard paths.
+              Random Forest and all 3 Base Paper models are pre-loaded by default. Upload Colab JSON
+              exports to add or update techniques, then test them across Easy, Medium, and Hard
+              mazes.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

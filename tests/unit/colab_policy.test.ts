@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   evaluateColabArtifact,
@@ -5,6 +7,7 @@ import {
   resolveFeatureMode,
   TECHNIQUES_CATALOG,
   type ColabImportedModel,
+  type TechniqueId,
 } from '@/core/colab';
 import {
   actionForClass,
@@ -196,11 +199,46 @@ describe('Colab JSON inference runtime and 3 autonomous paths', () => {
       },
     };
 
-    for (const path of DIFFICULTY_PATHS) {
-      let runner = createColabRunnerState(path.arena, 42);
-      runner = stepColabRunner(runner, sampleModel, path.arena, DEFAULT_ACTION_TABLE, 9, 30);
+    for (const pathItem of DIFFICULTY_PATHS) {
+      let runner = createColabRunnerState(pathItem.arena, 42);
+      runner = stepColabRunner(runner, sampleModel, pathItem.arena, DEFAULT_ACTION_TABLE, 9, 30);
       expect(runner.sim.tick).toBe(30);
       expect(runner.decisionCount).toBeGreaterThan(0);
     }
+  });
+
+  it('ships valid pre-loaded default models for Paper M1/M2/M3 and Random Forest', () => {
+    const raw = fs.readFileSync(
+      path.resolve(process.cwd(), 'public/models/default-models.json'),
+      'utf8',
+    );
+    const parsed = JSON.parse(raw) as {
+      models: Record<string, ColabImportedModel>;
+    };
+    const required: TechniqueId[] = [
+      'paper_m1_knn',
+      'paper_m2_cnn',
+      'paper_m3_cnn_cfs',
+      'random_forest',
+    ];
+    for (const id of required) {
+      const m = parsed.models[id];
+      expect(m, `Missing default model ${id}`).toBeDefined();
+      expect(m!.artifact).toBeDefined();
+      expect(m!.metrics.accuracy).toBeGreaterThan(0.94);
+    }
+
+    // Verify pre-loaded Random Forest navigates Easy Maze cleanly with zero collisions
+    let rfRunner = createColabRunnerState(DIFFICULTY_PATHS[0]!.arena, 42);
+    rfRunner = stepColabRunner(
+      rfRunner,
+      parsed.models.random_forest!,
+      DIFFICULTY_PATHS[0]!.arena,
+      DEFAULT_ACTION_TABLE,
+      9,
+      60 * 50,
+    );
+    expect(rfRunner.sim.collisions).toBe(0);
+    expect(rfRunner.sim.status).toBe('success');
   });
 });

@@ -20,6 +20,20 @@ test.describe('Stereo 4-tab Colab platform verification', () => {
     }
 
     await page.goto('/');
+    await expect(page.getByText('Yaswanth Melki Bolli')).toBeVisible();
+    await expect(page.getByText('Thota Balavardhan Sai')).toBeVisible();
+    await expect(page.getByText('ENGINE READY')).toHaveCount(0);
+
+    // Verify 4 defaults (Random Forest + 3 Base Paper models) load automatically with zero uploads
+    await page.goto('/techniques/');
+    await expect(page.getByText('4 / 12 LOADED')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Run Self-Driving' })).toBeEnabled();
+
+    await page.goto('/paper/');
+    await expect(page.getByText('3 / 3 MODELS READY')).toBeVisible();
+    await expect(page.getByText('BEST BASE PAPER MODEL')).toBeVisible();
+
+    await page.goto('/');
     await page.keyboard.press('Control+k');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();

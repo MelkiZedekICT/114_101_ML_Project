@@ -137,34 +137,65 @@ export const useColabStore = create<ColabStoreState>((set, get) => ({
   models: {},
   actionTables: {},
   simRuns: [],
-  selectedTechniqueId: 'linear_regression',
+  selectedTechniqueId: 'random_forest',
 
   hydrate: async () => {
     if (get().hydrated) return;
     if (hydratePromise) return hydratePromise;
     hydratePromise = (async () => {
+      let colabUrl = '';
+      let basePaperColabUrl = BASE_PAPER_COLAB_URL;
+      let models: Partial<Record<TechniqueId, ColabImportedModel>> = {};
+      let actionTables: Partial<Record<TechniqueId, ActionTable>> = {};
+      let simRuns: ColabSimRunRecord[] = [];
+
       try {
         const saved = await idbGet<PersistedWorkspace>(COLAB_STATE_KEY);
         if (saved && typeof saved === 'object') {
-          set({
-            hydrated: true,
-            colabUrl: typeof saved.colabUrl === 'string' ? saved.colabUrl : '',
-            basePaperColabUrl:
-              typeof saved.basePaperColabUrl === 'string' && saved.basePaperColabUrl
-                ? saved.basePaperColabUrl
-                : BASE_PAPER_COLAB_URL,
-            models: saved.models ?? {},
-            actionTables: saved.actionTables ?? {},
-            simRuns: Array.isArray(saved.simRuns) ? saved.simRuns : [],
-          });
-        } else {
-          set({ hydrated: true });
+          colabUrl = typeof saved.colabUrl === 'string' ? saved.colabUrl : '';
+          basePaperColabUrl =
+            typeof saved.basePaperColabUrl === 'string' && saved.basePaperColabUrl
+              ? saved.basePaperColabUrl
+              : BASE_PAPER_COLAB_URL;
+          models = { ...(saved.models ?? {}) };
+          actionTables = saved.actionTables ?? {};
+          simRuns = Array.isArray(saved.simRuns) ? saved.simRuns : [];
         }
       } catch {
-        set({ hydrated: true });
-      } finally {
-        hydratePromise = null;
+        // IndexedDB unavailable in restricted environments; continue with static defaults
       }
+
+      // Always ensure the 3 Base Paper models and Random Forest defaults are present if missing
+      try {
+        if (typeof fetch === 'function') {
+          const res = await fetch('/models/default-models.json');
+          if (res.ok) {
+            const payload = (await res.json()) as {
+              models?: Partial<Record<TechniqueId, ColabImportedModel>>;
+            };
+            if (payload.models && typeof payload.models === 'object') {
+              for (const [k, v] of Object.entries(payload.models)) {
+                const tid = k as TechniqueId;
+                if (v && !models[tid]) {
+                  models[tid] = v;
+                }
+              }
+            }
+          }
+        }
+      } catch {
+        // Offline / unit-test context without HTTP server
+      }
+
+      set({
+        hydrated: true,
+        colabUrl,
+        basePaperColabUrl,
+        models,
+        actionTables,
+        simRuns,
+      });
+      hydratePromise = null;
     })();
     return hydratePromise;
   },

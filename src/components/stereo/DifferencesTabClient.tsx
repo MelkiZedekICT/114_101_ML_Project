@@ -23,13 +23,13 @@ const DIFFERENCES: readonly DifferenceItem[] = [
       'Shows clearly where linear, probabilistic, ensemble, and subspace methods succeed or break down on curved robot trajectories.',
   },
   {
-    topic: '2. Closed-Loop Autonomous Simulation (3 Paths)',
+    topic: '2. Closed-Loop Autonomous Simulation (3 Mazes)',
     basePaper:
-      'Evaluated strictly offline on static recorded CSV files in WEKA — zero simulated or live wall-following robot testing after model training.',
+      'Evaluated strictly offline on static recorded CSV files in WEKA, with no simulated or live maze testing.',
     ourApproach:
-      'Executes every Colab-trained model directly inside a deterministic 60 Hz physics / 9 Hz decision simulator across 3 progressive paths: Easy (open loop), Medium (angled turns + center block), and Hard (obstacle slalom).',
+      'Runs each trained model inside a 60 Hz differential-drive simulator across 3 Start-to-Goal mazes: Easy Maze, Medium Maze, and Hard Maze.',
     impact:
-      'Proves whether a high offline CSV accuracy actually finishes 2 laps without collisions under sensor noise and corner transitions.',
+      'Tests whether a model with high offline accuracy actually reaches Goal without crashing on corners and baffles.',
   },
   {
     topic: '3. Class Imbalance & Rare Left-Turn Focus',

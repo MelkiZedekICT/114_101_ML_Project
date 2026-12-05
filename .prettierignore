@@ -4,3 +4,4 @@ out/
 docs/
 *.pdf
 package-lock.json
+public/models/*.json

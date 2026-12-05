@@ -131,7 +131,7 @@ export function CommandPalette() {
                   <Kbd>↵</Kbd> Open
                 </span>
               </div>
-              <span>COLAB-TRAINED · CLIENT SIMULATOR</span>
+              <span>STEREO NAVIGATION</span>
             </div>
           </Command>
         </DialogPrimitive.Content>
