@@ -8,6 +8,3 @@ Stereo : platform to simulate trained models on a wall following robot.
 
 Enroll : 92400133114 : Yaswanth Melki Bolli
 Enroll : 92400133101 : Thota Balavardhan Sai
-
-
-
