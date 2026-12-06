@@ -39,6 +39,18 @@ function resolveFile(reqPath) {
 }
 
 const server = http.createServer((req, res) => {
+  const reqPath = (req.url ?? '/').split('?')[0] ?? '/';
+  if (reqPath === '/_vercel/insights/script.js') {
+    res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
+    res.end('/* local static preview no-op for Vercel Analytics */\n');
+    return;
+  }
+  if (reqPath.startsWith('/_vercel/')) {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
   const filePath = resolveFile(req.url ?? '/');
   if (!filePath) {
     const notFound = path.join(outDir, '404.html');
